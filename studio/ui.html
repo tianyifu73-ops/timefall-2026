@@ -1,0 +1,77 @@
+<main id="stage">
+  <h1 class="sr">Timefall. 2026. A year in motion.</h1>
+  <p class="sr">Scroll or drag to travel through the year. Press space to pause, or open the index to browse every memory.</p>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <nav id="toolbar" aria-label="Gallery controls">
+    <button id="save" aria-label="Save webpage" title="Save webpage"></button>
+    <button id="add" aria-label="Add memories" title="Add photos or videos"></button>
+    <button id="language" aria-label="Switch to English" title="Switch to English"></button>
+    <button id="camera" aria-label="Hand gestures" title="Hand gestures"></button>
+    <button id="pause" aria-label="Pause" title="Play or pause (Space)"></button>
+    <button id="index" aria-label="Index" title="Browse all memories (I)"></button>
+    <button id="expand" aria-label="Toggle full screen" title="Full screen (F)"></button>
+  </nav>
+  <button id="begin" hidden><span>＋</span> <strong></strong></button>
+</main>
+<video playsinline muted id="webcam" aria-hidden="true"></video>
+<div id="pointer" hidden></div>
+<dialog id="guide" class="panel" aria-labelledby="guideTitle">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p>
+  <h2 id="guideTitle">Hand gestures</h2>
+  <div class="rows">
+    <p><em>Swipe up or down</em><span>On the main screen, wave up or down to scroll quickly in that direction.</span></p>
+    <p><em>Point</em><span>Move your index finger over a memory.</span></p>
+    <p><em>Pinch</em><span>Touch your thumb to your index finger to open it. Pinch again to close.</span></p>
+    <p><em>Open palm</em><span>Hold your open palm still to pause.</span></p>
+    <p><em>Swipe</em><span>Move left or right to change photos in the viewer.</span></p>
+  </div>
+  <p class="note" id="privacy">A non-mirrored preview will appear in the lower right. No recording or uploads.</p>
+  <p id="camera-error" role="alert" hidden><span></span><code></code></p>
+  <button class="primary" id="enable">Enable front camera</button>
+</dialog>
+<dialog id="uploader" class="panel" aria-labelledby="uploadTitle">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p>
+  <h2 id="uploadTitle">Add memories</h2>
+  <p id="summary"></p>
+  <div id="dropbox">
+    <button class="primary" id="choose">Choose photos or videos</button>
+    <button class="text" id="replace" hidden></button>
+    <p id="progress" role="status"></p>
+  </div>
+  <button id="save-copy" class="outline"></button>
+  <button id="shuffle" class="text"></button>
+  <p class="note" id="storage"></p>
+  <input id="files" type="file" multiple accept="image/*,video/*,.heic,.heif,.mov,.mp4" hidden>
+</dialog>
+<dialog id="grid" aria-labelledby="gridTitle">
+  <header>
+    <div><p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p><h2 id="gridTitle">Index</h2></div>
+    <button id="delete" hidden></button>
+    <button id="select" class="text"></button>
+    <form method="dialog"><button class="close" aria-label="Close index">×</button></form>
+  </header>
+  <div id="thumbs"></div>
+  <footer><p id="counts"></p><button id="save-grid" class="text"></button></footer>
+</dialog>
+<dialog id="viewer" aria-label="Memory viewer">
+  <div id="media"></div>
+  <p class="eyebrow stamp">Timefall &nbsp; / &nbsp; 2026</p>
+  <form method="dialog"><button class="close" aria-label="Close memory">×</button></form>
+  <button id="prev" class="arrow" aria-label="Previous memory">‹</button>
+  <button id="next" class="arrow" aria-label="Next memory">›</button>
+  <p id="counter" aria-live="polite"></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<dialog id="exporter" class="panel" aria-labelledby="export-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p>
+  <h2 id="export-title"></h2>
+  <p id="export-count"></p>
+  <p class="note" id="export-info"></p>
+  <progress id="export-progress" value="0" max="1" hidden></progress>
+  <p id="export-status" role="status" hidden></p>
+  <button class="primary" id="download"></button>
+  <a class="primary" id="download-ready" hidden></a>
+</dialog>

@@ -16,16 +16,23 @@
 <meta property="og:image:alt" content="深黑背景上，照片环绕 2026 和「流动的一年」">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='black'/%3E%3Cpath fill='white' d='M20 2Q20 20 38 20Q20 20 20 38Q20 20 2 20Q20 20 20 2'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/Caslon.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fonts/Song.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="js/camera-preview.css?v=cam3">
-<script defer src="js/locale.js?v=cam3"></script>
-<script defer src="js/camera-preview.js?v=cam3"></script>
-<script defer src="js/scene.js"></script>
-<script defer src="js/hud.js"></script>
-<script defer src="js/library.js"></script>
-<script defer src="js/app.js?v=cam3"></script>
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="studio/fonts/Caslon.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="studio/fonts/Song.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="studio/styles.css?v=studio1">
+<link rel="stylesheet" href="studio/js/camera-preview.css?v=studio1">
+<script type="module">
+import {startHand} from './js/hand.js?v=cam3'
+window.TimefallHand = {startHand}
+</script>
+<script defer src="studio/js/portable.js?v=studio1"></script>
+<script defer src="js/gallery.js?v=studio1"></script>
+<script defer src="studio/js/library.js?v=studio1"></script>
+<script defer src="studio/js/locale.js?v=studio1"></script>
+<script defer src="studio/js/camera-preview.js?v=studio1"></script>
+<script defer src="studio/js/scene.js?v=studio1"></script>
+<script defer src="studio/js/hud.js?v=studio1"></script>
+<script defer src="studio/js/app.js?v=studio1"></script>
 </head>
 <body>
 <main id="stage">
@@ -33,6 +40,7 @@
   <p class="sr">Scroll or drag to travel through the year. Press space to pause, or open the index to browse every memory.</p>
   <canvas id="sky" aria-hidden="true"></canvas>
   <nav id="toolbar" aria-label="Gallery controls">
+    <button id="save" aria-label="Save webpage" title="Save webpage"></button>
     <button id="add" aria-label="Add memories" title="Add photos or videos"></button>
     <button id="language" aria-label="Switch to English" title="Switch to English"></button>
     <button id="camera" aria-label="Hand gestures" title="Hand gestures"></button>
@@ -40,6 +48,7 @@
     <button id="index" aria-label="Index" title="Browse all memories (I)"></button>
     <button id="expand" aria-label="Toggle full screen" title="Full screen (F)"></button>
   </nav>
+  <button id="begin" hidden><span>＋</span> <strong></strong></button>
 </main>
 <video playsinline muted id="webcam" aria-hidden="true"></video>
 <div id="pointer" hidden></div>
@@ -65,20 +74,24 @@
   <p id="summary"></p>
   <div id="dropbox">
     <button class="primary" id="choose">Choose photos or videos</button>
-    <p id="progress">Or drop your files here</p>
+    <button class="text" id="replace" hidden></button>
+    <p id="progress" role="status"></p>
   </div>
-  <p class="note">Stored in this browser only. The originals on your device stay untouched.</p>
-  <button class="text" id="reset">Restore sample memories</button>
-  <input id="files" type="file" multiple accept="image/*,video/*" hidden>
+  <button id="save-copy" class="outline"></button>
+  <button id="shuffle" class="text"></button>
+  <p class="note" id="storage"></p>
+  <p class="note"><a id="open-studio" href="studio/" target="_blank" rel="noopener">用空白模板制作</a>　·　<a id="credits" href="CREDITS.md" target="_blank" rel="noopener">素材来源</a></p>
+  <input id="files" type="file" multiple accept="image/*,video/*,.heic,.heif,.mov,.mp4" hidden>
 </dialog>
 <dialog id="grid" aria-labelledby="gridTitle">
   <header>
     <div><p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p><h2 id="gridTitle">Index</h2></div>
-    <button id="switch" class="text">My memories</button>
+    <button id="delete" hidden></button>
+    <button id="select" class="text"></button>
     <form method="dialog"><button class="close" aria-label="Close index">×</button></form>
   </header>
   <div id="thumbs"></div>
-  <footer><p id="counts"></p><a href="CREDITS.md" target="_blank" rel="noopener">Credits</a></footer>
+  <footer><p id="counts"></p><button id="save-grid" class="text"></button></footer>
 </dialog>
 <dialog id="viewer" aria-label="Memory viewer">
   <div id="media"></div>
@@ -89,6 +102,18 @@
   <p id="counter" aria-live="polite"></p>
 </dialog>
 <div id="toast" role="status" hidden></div>
+<dialog id="exporter" class="panel" aria-labelledby="export-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p>
+  <h2 id="export-title"></h2>
+  <p id="export-count"></p>
+  <p class="note" id="export-info"></p>
+  <progress id="export-progress" value="0" max="1" hidden></progress>
+  <p id="export-status" role="status" hidden></p>
+  <button class="primary" id="download"></button>
+  <a class="primary" id="download-ready" hidden></a>
+</dialog>
+<script type="application/json" id="sample-sizes">[[1080,721],[1080,720],[720,1080],[1080,718],[1080,717],[720,1080],[1080,720],[1080,649],[720,1080],[1080,720],[1080,720],[771,1080],[1080,720],[1080,720],[1080,810],[1080,694],[864,1080],[1080,720],[1080,675],[1080,810],[1080,720],[716,1080],[1080,719],[1080,722],[1080,720],[756,1080],[1080,720],[718,1080],[1080,864],[1080,724],[689,1080],[1080,720],[1080,720],[726,1080],[1080,720],[720,1080],[810,1080],[1080,720],[1080,720],[720,1080],[1080,608],[717,1080],[1080,719],[1080,722],[720,1080],[1080,719],[810,1080],[1080,810],[1080,720],[1080,721],[1080,713],[1080,724],[720,1080],[1080,720],[1080,716],[706,1080],[1080,720],[730,1080],[675,1080],[720,1080],[720,1080],[1080,810],[810,1080],[720,1080],[1080,716],[1080,720],[810,1080],[1080,749],[864,1080],[771,1080],[810,1080],[720,1080],[1080,720],[1080,810],[1080,810],[722,1080],[1080,721],[720,1080],[771,1080],[1080,721],[1080,693],[785,1080],[1080,720],[771,1080],[1080,723],[864,1080],[720,1080],[1080,675],[1080,810],[720,1080],[715,1080],[1080,721],[1080,720],[1080,720],[1080,720],[1080,720],[720,1080],[1080,720],[720,1080],[853,1080],[854,480],[854,480],[854,480],[854,480]]</script>
 <noscript>请启用 JavaScript，回顾 2026 年。 / Please enable JavaScript to explore 2026.</noscript>
 </body>
 </html>
