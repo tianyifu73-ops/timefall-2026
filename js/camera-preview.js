@@ -103,6 +103,7 @@
     if (!layer || visible) return
     visible = true
     sizeFeed()
+    minimize(false)
     layer.hidden = false
   }
 

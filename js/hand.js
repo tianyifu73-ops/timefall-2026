@@ -39,11 +39,11 @@ function readPose(points, video, previous) {
     distance(tip - 3, tip) > distance(tip - 3, tip - 1) * 1.06
   )
   // Leave room at the edges for the rest of the hand to stay in frame.
-  const x = clamp((1 - points[8].x - .09) / .82)
+  const x = clamp((points[8].x - .09) / .82)
   const y = clamp((points[8].y - .06) / .73)
   // Track the knuckles independently of the fingertip. Curling the fingers
   // or opening a pinch should not produce a swipe.
-  const palmX = 1 - (points[5].x + points[9].x + points[13].x + points[17].x) / 4
+  const palmX = (points[5].x + points[9].x + points[13].x + points[17].x) / 4
   const palmY = (points[5].y + points[9].y + points[13].y + points[17].y) / 4
   const speed = Math.hypot(x - previous.x, y - previous.y)
   const blend = previous.tracked ? Math.min(.85, .32 + 3 * speed) : 1
@@ -55,7 +55,7 @@ function readPose(points, video, previous) {
   }
 }
 
-// Fallback for camera motion only. Positive image Y is down, even in a mirror.
+// Fallback for camera motion only. The preview and landmark coordinates both use the raw camera orientation.
 function motionReader(video) {
   const canvas = document.createElement('canvas')
   const w = canvas.width = 80, h = canvas.height = 60

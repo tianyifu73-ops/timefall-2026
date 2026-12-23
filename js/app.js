@@ -484,7 +484,7 @@
     // Prepare the small adapter now. Request access only on the explicit
     // Enable click, without waiting for the model or another network task.
     $('enable').disabled=true
-    handReady=Promise.resolve(import('./hand.js'))
+    handReady=Promise.resolve(import('./hand.js?v=cam3'))
     handReady.then(mod=>{handModule=mod})
       .catch(()=>{guide.close();report('failed',6500)})
       .finally(()=>{$('enable').disabled=false})

@@ -48,7 +48,7 @@
     pinchHelp: ['拇指和食指捏合打开，再捏合一次关闭。', 'Touch your thumb to your index finger to open it. Pinch again to close.'],
     palmHelp: ['张开手掌，保持不动即可暂停。', 'Hold your open palm still to pause.'],
     swipeHelp: ['放大查看时，切换上一张或下一张。', 'In the viewer, swipe left or right to change photos.'],
-    privacy: ['右下角会显示前置镜头的镜像画面。仅在本机识别，不会录制或上传。', 'A mirrored camera preview will appear in the lower right. Video stays on your device. Nothing is recorded or uploaded.'],
+    privacy: ['右下角会显示前置镜头的非镜像画面。仅在本机识别，不会录制或上传。', 'A non-mirrored camera preview will appear in the lower right. Video stays on your device. Nothing is recorded or uploaded.'],
     fileHelp: ['摄像头需要本地服务。请先运行 Start.command，再', 'Camera access needs a local server. Run Start.command, then '],
     localLink: ['打开时光瀑布', 'open Timefall here'],
     enable: ['开启前置摄像头', 'Enable front camera'],

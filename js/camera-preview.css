@@ -52,7 +52,7 @@
   height: 100%;
   clip-path: none;
   object-fit: contain;
-  transform: scaleX(-1);
+  transform: none;
   pointer-events: none;
 }
 #camera-preview .cam-tools {
