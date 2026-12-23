@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030304">
+<title>时光瀑布 — 2026，流动的一年</title>
+<meta name="description" content="在 100 张照片与 4 段影像中回望 2026。上下滑动，或开启手势控制，挥手翻看这一年。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="时光瀑布 — 2026，流动的一年">
+<meta property="og:description" content="在 100 张照片与 4 段影像中回望 2026。上下滑动，或开启手势控制，挥手翻看这一年。">
+<meta property="og:url" content="https://tianyifu73-ops.github.io/timefall-2026/">
+<meta property="og:image" content="https://tianyifu73-ops.github.io/timefall-2026/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="深黑背景上，照片环绕 2026 和「流动的一年」">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='black'/%3E%3Cpath fill='white' d='M20 2Q20 20 38 20Q20 20 20 38Q20 20 2 20Q20 20 20 2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Caslon.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Song.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="js/camera-preview.css">
+<script defer src="js/locale.js"></script>
+<script defer src="js/camera-preview.js"></script>
+<script defer src="js/scene.js"></script>
+<script defer src="js/hud.js"></script>
+<script defer src="js/library.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<main id="stage">
+  <h1 class="sr">Timefall. 2026. A year in motion.</h1>
+  <p class="sr">Scroll or drag to travel through the year. Press space to pause, or open the index to browse every memory.</p>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <nav id="toolbar" aria-label="Gallery controls">
+    <button id="add" aria-label="Add memories" title="Add photos or videos"></button>
+    <button id="language" aria-label="Switch to English" title="Switch to English"></button>
+    <button id="camera" aria-label="Hand gestures" title="Hand gestures"></button>
+    <button id="pause" aria-label="Pause" title="Play or pause (Space)"></button>
+    <button id="index" aria-label="Index" title="Browse all memories (I)"></button>
+    <button id="expand" aria-label="Toggle full screen" title="Full screen (F)"></button>
+  </nav>
+</main>
+<video playsinline muted id="webcam" aria-hidden="true"></video>
+<div id="pointer" hidden></div>
+<dialog id="guide" class="panel" aria-labelledby="guideTitle">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p>
+  <h2 id="guideTitle">Hand gestures</h2>
+  <div class="rows">
+    <p><em>Swipe up or down</em><span>On the main screen, wave up or down to scroll quickly in that direction.</span></p>
+    <p><em>Point</em><span>Move your index finger over a memory.</span></p>
+    <p><em>Pinch</em><span>Touch your thumb to your index finger to open it. Pinch again to close.</span></p>
+    <p><em>Open palm</em><span>Hold your open palm still to pause.</span></p>
+    <p><em>Swipe</em><span>Move left or right to change photos in the viewer.</span></p>
+  </div>
+  <p class="note" id="privacy">A mirrored preview will appear in the lower right. No recording or uploads.</p>
+  <p id="camera-error" role="alert" hidden><span></span><code></code></p>
+  <button class="primary" id="enable">Enable front camera</button>
+</dialog>
+<dialog id="uploader" class="panel" aria-labelledby="uploadTitle">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p>
+  <h2 id="uploadTitle">Add memories</h2>
+  <p id="summary"></p>
+  <div id="dropbox">
+    <button class="primary" id="choose">Choose photos or videos</button>
+    <p id="progress">Or drop your files here</p>
+  </div>
+  <p class="note">Stored in this browser only. The originals on your device stay untouched.</p>
+  <button class="text" id="reset">Restore sample memories</button>
+  <input id="files" type="file" multiple accept="image/*,video/*" hidden>
+</dialog>
+<dialog id="grid" aria-labelledby="gridTitle">
+  <header>
+    <div><p class="eyebrow">Timefall &nbsp; / &nbsp; 2026</p><h2 id="gridTitle">Index</h2></div>
+    <button id="switch" class="text">My memories</button>
+    <form method="dialog"><button class="close" aria-label="Close index">×</button></form>
+  </header>
+  <div id="thumbs"></div>
+  <footer><p id="counts"></p><a href="CREDITS.md" target="_blank" rel="noopener">Credits</a></footer>
+</dialog>
+<dialog id="viewer" aria-label="Memory viewer">
+  <div id="media"></div>
+  <p class="eyebrow stamp">Timefall &nbsp; / &nbsp; 2026</p>
+  <form method="dialog"><button class="close" aria-label="Close memory">×</button></form>
+  <button id="prev" class="arrow" aria-label="Previous memory">‹</button>
+  <button id="next" class="arrow" aria-label="Next memory">›</button>
+  <p id="counter" aria-live="polite"></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript，回顾 2026 年。 / Please enable JavaScript to explore 2026.</noscript>
+</body>
+</html>
